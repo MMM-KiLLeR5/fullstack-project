@@ -31,3 +31,4 @@ function SearchResultsPage() {
 }
 
 export default SearchResultsPage;
+

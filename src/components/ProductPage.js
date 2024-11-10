@@ -16,6 +16,21 @@ function ProductPage() {
     });
   }, [id]);
 
+  const handleDeleteProduct = () => {
+    axios.delete(`http://localhost:3001/products/${id}`).then(() => {
+      alert('Продукт удален');
+      window.location.href = '/';
+    });
+  };
+
+  const handleUpdateProduct = () => {
+    const updatedProduct = { ...product, description: 'Обновленное описание продукта' };
+    axios.put(`http://localhost:3001/products/${id}`, updatedProduct).then((response) => {
+      setProduct(response.data);
+      alert('Продукт обновлен');
+    });
+  };
+
   return (
     <div>
       <h1>Страница товара</h1>
@@ -23,6 +38,8 @@ function ProductPage() {
         <div>
           <div>Информация про продавца</div>
           <div>Информация про товар: {product.description}</div>
+          <button onClick={handleUpdateProduct}>Обновить товар</button>
+          <button onClick={handleDeleteProduct}>Удалить товар</button>
           <div>Комментарии:</div>
           <ul>
             {comments.map((comment) => (
