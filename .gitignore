@@ -1,2 +1,5 @@
 node_modules
 .idea
+*/__pycache__
+backend/app/db.sqlite3
+backend/app/app/__pycache__
