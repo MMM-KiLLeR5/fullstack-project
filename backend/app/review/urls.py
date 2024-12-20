@@ -1,10 +1,6 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ReviewViewSet
-
-router = DefaultRouter()
-router.register(r'', ReviewViewSet)
+from django.urls import path
+from .views import ReviewCreateView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('item/<int:item_id>/reviews/', ReviewCreateView.as_view(), name='add-review'),
 ]
