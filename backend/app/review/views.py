@@ -1,16 +1,14 @@
-from rest_framework import viewsets, permissions
+from rest_framework.generics import ListCreateAPIView
+from rest_framework.permissions import IsAuthenticated
 from .models import Review
 from .serializers import ReviewSerializer
 
-class ReviewViewSet(viewsets.ModelViewSet):
-    queryset = Review.objects.all()
+class ReviewCreateView(ListCreateAPIView):
     serializer_class = ReviewSerializer
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
-
-    def perform_create(self, serializer):
-        serializer.save(buyer=self.request.user)
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        if self.action in ['update', 'partial_update', 'destroy']:
-            return self.queryset.filter(buyer=self.request.user)
-        return self.queryset
+        return Review.objects.filter(item=self.kwargs['item_id'])
+
+    def perform_create(self, serializer):
+        serializer.save(buyer=self.request.user, item_id=self.kwargs['item_id'])
