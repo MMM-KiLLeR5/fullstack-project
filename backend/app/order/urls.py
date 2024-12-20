@@ -1,10 +1,7 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import OrderViewSet
-
-router = DefaultRouter()
-router.register(r'', OrderViewSet)
+from django.urls import path
+from .views import OrderListCreateView, OrderStatusUpdateView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('', OrderListCreateView.as_view(), name='order-list-create'),
+    path('<int:pk>/', OrderStatusUpdateView.as_view(), name='order-status-update'),
 ]

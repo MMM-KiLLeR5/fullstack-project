@@ -5,3 +5,4 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = ['id', 'buyer', 'items', 'status', 'created_at', 'updated_at']
+        read_only_fields = ['buyer']
