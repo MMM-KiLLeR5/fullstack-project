@@ -8,5 +8,8 @@ class Item(models.Model):
     seller = models.ForeignKey(User, on_delete=models.CASCADE, related_name='items')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    is_active = models.BooleanField(default=True)
-    image = models.ImageField(upload_to='items/', blank=True, null=True)
+    is_active = models.BooleanField(default=True)  # Флаг активности товара
+    image = models.ImageField(upload_to='items/', blank=True, null=True)  # Изображение товара
+
+    def __str__(self):
+        return f"{self.name} - {self.price} by {self.seller.username}"

@@ -1,10 +1,7 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ItemViewSet
-
-router = DefaultRouter()
-router.register(r'', ItemViewSet)
+from django.urls import path
+from .views import ItemCreateView, ItemUpdateView
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('my-items/', ItemCreateView.as_view(), name='my-items'),
+    path('my-items/<int:pk>/', ItemUpdateView.as_view(), name='update-item'),
 ]
