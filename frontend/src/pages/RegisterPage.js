@@ -1,106 +1,134 @@
 import React, { useState } from 'react';
-import '../styles/ProfilePage.css';
+import { registerUser } from '../api/endpoints';
+import '../styles/RegisterPage.css';
 
-const ProfilePage = () => {
-    const [passwordData, setPasswordData] = useState({
-        oldPassword: '',
-        newPassword: '',
+const RegisterPage = () => {
+    const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
+        email: '',
+        username: '',
+        password: '',
         confirmPassword: ''
     });
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setPasswordData({
-            ...passwordData,
+        setFormData({
+            ...formData,
             [name]: value
         });
     };
 
-    const handlePasswordSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (passwordData.newPassword !== passwordData.confirmPassword) {
-            alert("Пароли не совпадают!");
+
+        if (formData.password !== formData.confirmPassword) {
+            alert('Пароли не совпадают!');
             return;
         }
-        // Логика для смены пароля
-        console.log('Смена пароля:', passwordData);
-    };
 
-    const handleDeleteAccount = () => {
-        // Логика для удаления аккаунта
-        console.log('Удалить аккаунт');
-    };
+        setIsLoading(true);
 
-    const handleCreatePublication = () => {
-        // Логика для создания публикации
-        console.log('Создать публикацию');
-    };
-
-    const handleMyPublications = () => {
-        // Логика для перехода к моим публикациям
-        console.log('Мои публикации');
-    };
-
-    const handlePurchasedItems = () => {
-        // Логика для перехода к купленным товарам
-        console.log('Купленные товары');
+        try {
+            await registerUser({
+                username: formData.username,
+                email: formData.email,
+                password: formData.password,
+                firstName: formData.firstName,
+                lastName: formData.lastName
+            });
+            alert('Регистрация успешна!');
+            setFormData({
+                firstName: '',
+                lastName: '',
+                email: '',
+                username: '',
+                password: '',
+                confirmPassword: ''
+            });
+        } catch (error) {
+            console.error('Ошибка при регистрации:', error);
+            alert('Не удалось зарегистрироваться.');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
-        <div className="profile-page">
-            <h2>Мой профиль</h2>
-            <div className="actions">
-                <button className="action-button" onClick={handleMyPublications}>
-                    Мои публикации
-                </button>
-                <button className="action-button" onClick={handlePurchasedItems}>
-                    Купленные товары
-                </button>
-                <button className="action-button" onClick={handleDeleteAccount}>
-                    Удалить аккаунт
-                </button>
-                <button className="action-button" onClick={handleCreatePublication}>
-                    Создать публикацию
-                </button>
+        <div className="register-page">
+            <div className="register-form-container">
+                <h2 className="register-title">Создать аккаунт</h2>
+                <form onSubmit={handleSubmit} className="register-form">
+                    <div className="form-group">
+                        <label>Имя</label>
+                        <input
+                            type="text"
+                            name="firstName"
+                            value={formData.firstName}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Фамилия</label>
+                        <input
+                            type="text"
+                            name="lastName"
+                            value={formData.lastName}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Почта</label>
+                        <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Username</label>
+                        <input
+                            type="text"
+                            name="username"
+                            value={formData.username}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Confirm Password</label>
+                        <input
+                            type="password"
+                            name="confirmPassword"
+                            value={formData.confirmPassword}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+                    <button type="submit" className="register-button" disabled={isLoading}>
+                        {isLoading ? 'Регистрация...' : 'Register'}
+                    </button>
+                </form>
             </div>
-            <form onSubmit={handlePasswordSubmit} className="password-form">
-                <h3>Сменить пароль</h3>
-                <div className="form-group">
-                    <label>Old password</label>
-                    <input
-                        type="password"
-                        name="oldPassword"
-                        value={passwordData.oldPassword}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-                <div className="form-group">
-                    <label>New password</label>
-                    <input
-                        type="password"
-                        name="newPassword"
-                        value={passwordData.newPassword}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-                <div className="form-group">
-                    <label>Confirm password</label>
-                    <input
-                        type="password"
-                        name="confirmPassword"
-                        value={passwordData.confirmPassword}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-                <button type="submit" className="change-password-button">
-                    Сменить пароль
-                </button>
-            </form>
         </div>
     );
 };
 
-export default ProfilePage;
+export default RegisterPage;

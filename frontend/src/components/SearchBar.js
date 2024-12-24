@@ -6,10 +6,10 @@ import searchIcon from '../assets/search.png';
 const SearchBar = () => {
     const [query, setQuery] = useState('');
     const navigate = useNavigate();
+
     const handleSearch = () => {
-        if (query.trim()) {
-            navigate(`/products?query=${query}`);
-        }
+        if (!query.trim()) return;
+        navigate(`/products?query=${query}`);
     };
 
     const handleInputChange = (event) => {
